@@ -49,21 +49,18 @@ Embedded-Linux-Workshop-Assessment/
 ├── Day-1_User-Group-Management/
 │   ├── README.md
 │   ├── commands.txt
-│   └── output/
-│       └── screenshots/
+│   └── output
 │
 ├── Day-2_APT-Package-Management/
 │   ├── README.md
 │   ├── commands.txt
-│   └── output/
-│       └── screenshots/
+│   └── output
 │
 ├── Day-3_Service-Management/
 │   ├── README.md
 │   ├── commands.txt
 │   └── output/
 │       ├── final_verification.txt
-│       └── screenshots/
 │
 └── README.md
 ```
