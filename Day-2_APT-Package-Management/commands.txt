@@ -1,0 +1,36 @@
+# Day 2 – APT Package Management Commands
+
+## Task 1 – Check Package Status
+dpkg -s tree
+dpkg -s tree | grep Status
+
+## Task 2 – Installation Check
+sudo apt install tree
+
+## Task 3 – Display Package Information
+apt show tree
+
+## Task 4 – Check Version and Repository
+apt policy tree
+
+## Task 5 – List Package Files
+dpkg -L tree
+dpkg -L tree | grep '/bin/'
+dpkg -L tree | grep '/doc/'
+dpkg -L tree | grep '/man/'
+
+## Task 6 – Identify Package Ownership
+dpkg -S /usr/bin/tree
+ls -l /usr/bin/tree
+tree --version
+
+## Task 7 – Package Management and Removal
+dpkg-query -W -f='Installed Version: ${Version}\n' tree
+apt list --upgradable 2>/dev/null | grep '^tree/'
+dpkg -L tree
+dpkg -S "$(command -v tree)"
+sudo apt remove tree
+dpkg -s tree
+hash -r
+command -v tree
+ls -l /usr/bin/tree

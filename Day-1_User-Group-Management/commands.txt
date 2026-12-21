@@ -1,0 +1,162 @@
+# Day 1 – Linux User and Group Management Commands
+
+
+## 1. Environment Verification
+
+```bash
+whoami
+id
+openssl version
+command -v useradd
+command -v groupadd
+command -v chage
+```
+
+## 2. Backup Account Configuration Files
+
+```bash
+sudo install -d -m 700 /root/day1_account_backup
+
+sudo cp -a /etc/passwd /etc/group /etc/shadow /etc/gshadow /root/day1_account_backup/
+
+sudo ls -l /root/day1_account_backup
+```
+
+## 3. Group Management
+
+```bash
+sudo groupadd developers
+sudo groupadd testers
+sudo groupadd devops
+sudo groupadd support
+sudo groupadd hr
+sudo groupadd finance
+sudo groupadd sales
+sudo groupadd marketing
+sudo groupadd designers
+sudo groupadd analysts
+
+getent group
+getent group developers
+```
+
+## 4. User Management
+
+```bash
+sudo useradd -m -s /bin/bash -g developers dev01
+
+id dev01
+getent passwd dev01
+ls -ld /home/dev01
+```
+
+## 5. Execute User Management Script
+
+```bash
+chmod +x user_management.sh
+./user_management.sh
+```
+
+## 6. Password Management
+
+```bash
+sudo chmod +x password_management.sh
+sudo ./password_management.sh
+```
+
+## 7. Password Verification
+
+```bash
+sudo passwd -S dev01
+sudo chage -l dev01
+```
+
+## 8. Password Ageing Configuration
+
+```bash
+sudo chage -m 1 -M 90 -W 7 dev01
+```
+
+## 9. Verify User Accounts
+
+```bash
+getent passwd | grep -E '^(dev|test|ops|sup|hr|fin|sales|mkt|des|ana)[0-9]{2}:' | wc -l
+```
+
+### Check unique UIDs
+
+```bash
+getent passwd | grep -E '^(dev|test|ops|sup|hr|fin|sales|mkt|des|ana)[0-9]{2}:' | cut -d: -f3 | sort -u | wc -l
+```
+
+### Check home directories and shells
+
+```bash
+sudo bash -c '
+for prefix in dev test ops sup hr fin sales mkt des ana
+do
+    for i in $(seq -w 1 10)
+    do
+        username="${prefix}${i}"
+        if [ -d "/home/$username" ] &&
+           [ "$(getent passwd "$username" | cut -d: -f7)" = "/bin/bash" ]; then
+            echo "PASS: $username"
+        else
+            echo "FAIL: $username"
+        fi
+    done
+done
+'
+```
+
+### Check primary groups
+
+```bash
+id -gn dev01
+id -gn test01
+id -gn ops01
+id -gn sup01
+id -gn hr01
+id -gn fin01
+id -gn sales01
+id -gn mkt01
+id -gn des01
+id -gn ana01
+```
+
+## 10. Verify Password Ageing for All Users
+
+```bash
+sudo bash -c '
+count=0
+for prefix in dev test ops sup hr fin sales mkt des ana
+do
+    for i in $(seq -w 1 10)
+    do
+        username="${prefix}${i}"
+        if chage -l "$username" | grep -q "Maximum number of days between password change.*90"; then
+            ((count++))
+        else
+            echo "FAIL: $username"
+        fi
+    done
+done
+echo "Users with 90-day password ageing: $count/100"
+'
+```
+
+## 11. Idempotency Testing
+
+```bash
+./user_management.sh
+sudo ./password_management.sh
+```
+
+## 12. Repository Verification
+
+```bash
+tree
+git status
+```
+
+**Security note:** Never display or commit the initial credentials CSV or account backup files. They are stored outside the repository in `/root/day1_account_backup`.

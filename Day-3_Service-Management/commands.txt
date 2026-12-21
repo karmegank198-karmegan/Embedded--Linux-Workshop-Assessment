@@ -1,0 +1,61 @@
+# Day 3 – Service Management Commands
+
+## Task 1: User-Level Service Management
+
+# List all user-level service files
+systemctl --user list-unit-files --type=service
+
+# List enabled user services
+systemctl --user list-unit-files --type=service --state=enabled
+
+# List running user services
+systemctl --user list-units --type=service --state=running
+
+# Enable and start required services
+systemctl --user enable --now pipewire.service pipewire-pulse.service
+
+# Verify service status
+systemctl --user is-enabled pipewire.service pipewire-pulse.service
+systemctl --user is-active pipewire.service pipewire-pulse.service
+
+## Task 2: System-Level Service Management
+
+# List all installed system services
+systemctl list-unit-files --type=service
+
+# List running system services
+systemctl list-units --type=service --state=running
+
+# List enabled system services
+systemctl list-unit-files --type=service --state=enabled
+
+## Task 3: Network Service Identification
+
+# Display listening TCP and UDP sockets
+sudo ss -tulnp
+
+## Task 4: Specific Service Review
+
+# Check installed service files
+systemctl list-unit-files cups.service cron.service atd.service
+
+# Check enabled and active states
+systemctl is-enabled cups.service cron.service atd.service
+systemctl is-active cups.service cron.service atd.service
+
+# Disable and stop a service only if confirmed unnecessary
+sudo systemctl disable --now <service-name>
+
+## Task 5: Final Verification
+
+# Check failed services
+systemctl --failed
+
+# List running system services
+systemctl list-units --type=service --state=running
+
+# List running user services
+systemctl --user list-units --type=service --state=running
+
+# Check listening network sockets
+sudo ss -tulnp
