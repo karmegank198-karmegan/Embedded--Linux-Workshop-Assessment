@@ -82,7 +82,7 @@ Embedded-Linux-Workshop-Assessment/
 - Improved Linux command-line and system administration skills.
 
 ## Author
-**karmegan k**
+**Karmegan k**
 
 Electronics and Communication Engineering  
 Bannari Amman Institute of Technology
